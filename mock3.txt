@@ -1,0 +1,64 @@
+
+# Map Coloring using CSP and Backtracking
+
+graph = {
+    "Maharashtra": ["Gujarat", "Madhya Pradesh", "Chhattisgarh", "Telangana", "Karnataka", "Goa"],
+    "Gujarat": ["Maharashtra", "Rajasthan", "Madhya Pradesh"],
+    "Rajasthan": ["Gujarat", "Madhya Pradesh"],
+    "Madhya Pradesh": ["Gujarat", "Rajasthan", "Maharashtra", "Chhattisgarh"],
+    "Chhattisgarh": ["Madhya Pradesh", "Maharashtra", "Telangana"],
+    "Telangana": ["Maharashtra", "Chhattisgarh", "Karnataka"],
+    "Karnataka": ["Maharashtra", "Telangana", "Goa"],
+    "Goa": ["Maharashtra", "Karnataka"]
+}
+
+assigned = {}
+
+
+def is_valid(state, color):
+    for neighbour in graph[state]:
+        if assigned.get(neighbour) == color:
+            return False
+    return True
+
+
+def map_coloring(states, colors):
+    if len(assigned) == len(states):
+        return True
+
+    state = states[len(assigned)]
+
+    for color in colors:
+        if is_valid(state, color):
+            assigned[state] = color
+
+            if map_coloring(states, colors):
+                return True
+
+            del assigned[state]
+
+    return False
+
+
+# Main program
+
+print("MAP COLORING USING CSP")
+
+n = int(input("Enter number of colors: "))
+
+colors = []
+
+for i in range(n):
+    color = input(f"Enter color {i+1}: ").strip().title()
+    colors.append(color)
+
+states = list(graph.keys())
+
+if map_coloring(states, colors):
+    print("\nMap Coloring Solution:\n")
+
+    for state, color in assigned.items():
+        print(state, ":", color)
+
+else:
+    print("\nNo valid coloring possible with given colors.")
